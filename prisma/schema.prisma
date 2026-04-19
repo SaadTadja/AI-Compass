@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Model {
+  id             String   @id @default(uuid())
+  name           String
+  provider       String
+  description    String
+  contextLength  Int
+  pricePer1kPrompt  Float
+  pricePer1kCompletion Float
+  capabilities   String[]
+  benchmarks     Benchmark[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Benchmark {
+  id        String @id @default(uuid())
+  name      String
+  score     Float
+  model     Model  @relation(fields: [modelId], references: [id])
+  modelId   String
+}
